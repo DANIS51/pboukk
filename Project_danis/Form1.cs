@@ -1,5 +1,5 @@
+using Microsoft.Data.SqlClient;
 using System.Data.Common;
-using System.Data.SqlClient;
  
 
 namespace Project_danis
@@ -16,10 +16,22 @@ namespace Project_danis
 
         }
 
-        private void button1_Click(object sender, EventArgs e)
+        
+
+        private void Form1_Load(object sender, EventArgs e)
         {
-            string username = txtUsername.Text.Trim();
-            string password = txtPassword.Text.Trim();
+
+        }
+
+        private void txtUsername_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void Login_Click(object sender, EventArgs e)
+        {
+            string username = textUsername.Text.Trim();
+            string password = textPassword.Text.Trim();
 
             if (username == "" || password == "")
             {
@@ -28,7 +40,7 @@ namespace Project_danis
                 return;
             }
 
-            string query = "SELECT id_user, nama FROM users WHERE username = @username AND password = @password";
+            string query = "SELECT id_user, nama FROM [user] WHERE username = @username AND password = @password";
 
             using (SqlConnection conn = DbConnection.GetConnection())
             {
@@ -53,7 +65,7 @@ namespace Project_danis
                                 );
 
                                 // buka form utama
-                                Produk frm = new Produk();
+                                Form2 frm = new Form2();
                                 frm.Show();
                                 this.Hide();
                             }
@@ -75,11 +87,6 @@ namespace Project_danis
                         "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
-        }
-
-        private void Form1_Load(object sender, EventArgs e)
-        {
-
         }
     }
 

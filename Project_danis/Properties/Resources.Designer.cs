@@ -63,6 +63,16 @@ namespace Project_danis.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap gambar3_removebg_preview {
+            get {
+                object obj = ResourceManager.GetObject("gambar3-removebg-preview", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap logosaya {
             get {
                 object obj = ResourceManager.GetObject("logosaya", resourceCulture);
